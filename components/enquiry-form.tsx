@@ -1,13 +1,23 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { siteContent } from "../site-content";
 
 export function EnquiryForm() {
-  const [selectedSupport, setSelectedSupport] = useState("");
+  const searchParams = useSearchParams();
+  const initialSupport = searchParams.get("support") ?? "";
+  const [selectedSupport, setSelectedSupport] = useState(initialSupport);
   const [contactMethod, setContactMethod] = useState("WhatsApp");
   const [draftHref, setDraftHref] = useState("");
   const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    if (initialSupport) {
+      setSelectedSupport(initialSupport);
+    }
+  }, [initialSupport]);
 
   useEffect(() => {
     function handleSupportSelected(event: Event) {
@@ -99,7 +109,7 @@ export function EnquiryForm() {
       <label htmlFor="contact-method">How would you like to contact us?</label>
       <select id="contact-method" name="contact-method" value={contactMethod} onChange={(event) => setContactMethod(event.target.value)}>
         <option value="WhatsApp">WhatsApp · Micheal Alabi, Sales Manager</option>
-        <option value="Email">Email · support@360scholar.org</option>
+        <option value="Email">Email ·  micheal.alabi@360scholar.org </option>
       </select>
 
       <button type="submit" className="button button-primary button-submit">
@@ -114,7 +124,8 @@ export function EnquiryForm() {
         </div>
       ) : (
         <p className="form-status" aria-live="polite">
-          The website does not save this form. Continuing opens WhatsApp or your email app; nothing is sent until you press Send there. Those services process your information under their own terms.
+          The website does not save this form. Continuing opens WhatsApp or your email app; nothing is sent until you press Send there. Read our{" "}
+          <Link href="/privacy-policy/">Privacy Policy</Link> and <Link href="/terms-and-conditions/">Terms &amp; Conditions</Link>.
         </p>
       )}
     </form>

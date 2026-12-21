@@ -1,18 +1,26 @@
-import Image from "next/image";
-import { EnquiryForm } from "../components/enquiry-form";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { HeroPromiseStrip } from "../components/hero-promise-strip";
-import { PromoBanner } from "../components/promo-banner";
-import { SiteHeader } from "../components/site-header";
+import { JsonLd } from "../components/json-ld";
 import { SupportFinder } from "../components/support-finder";
-import { TestimonialForm } from "../components/testimonial-form";
+import { coachContent } from "../coach-content";
 import { siteContent } from "../site-content";
+import { buildPageMetadata } from "./seo";
+import { buildHomeStructuredData } from "./structured-data";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: siteContent.seo.title,
+  description: siteContent.seo.description,
+  path: "/",
+  useRootTitle: true
+});
 
 export default function HomePage() {
+  const structuredData = buildHomeStructuredData();
+
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <PromoBanner />
-      <SiteHeader />
+      <JsonLd data={structuredData} />
 
       <main id="main">
         <section className="hero section-pad" id="top">
@@ -22,7 +30,7 @@ export default function HomePage() {
               <h1>{siteContent.hero.title}</h1>
               <p className="hero-lede">{siteContent.hero.description}</p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#contact">{siteContent.hero.primaryCta} <span aria-hidden="true">↗</span></a>
+                <Link className="button button-primary" href="/contact/">{siteContent.hero.primaryCta} <span aria-hidden="true">↗</span></Link>
                 <a className="text-link" href="#support">{siteContent.hero.secondaryCta} <span aria-hidden="true">↓</span></a>
               </div>
               <p className="hero-cta-hint">{siteContent.hero.ctaHint}</p>
@@ -33,13 +41,23 @@ export default function HomePage() {
             </div>
 
             <div className="hero-visual">
-              <Image
-                src="/research-consultation-hero.svg"
-                alt={siteContent.hero.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 760px) 100vw, 52vw"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet="/research-consultation-hero-640.webp 640w, /research-consultation-hero-960.webp 960w, /research-consultation-hero-1200.webp 1200w"
+                  sizes="(max-width: 760px) 100vw, 52vw"
+                />
+                <img
+                  src="/research-consultation-hero-1200.jpg"
+                  srcSet="/research-consultation-hero-640.jpg 640w, /research-consultation-hero-960.jpg 960w, /research-consultation-hero-1200.jpg 1200w"
+                  sizes="(max-width: 760px) 100vw, 52vw"
+                  alt={siteContent.hero.imageAlt}
+                  width={1200}
+                  height={800}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
               <div className="hero-image-shade" aria-hidden="true"></div>
               <div className="hero-note">
                 <span className="note-icon" aria-hidden="true">✳</span>
@@ -69,9 +87,16 @@ export default function HomePage() {
                 <article className="service-card" key={service.number}>
                   <div className="service-card-top"><span className="service-number">{service.number}</span><span className="service-tag">{service.tag}</span></div>
                   <div className="service-glyph" aria-hidden="true">✳</div>
-                  <h3>{service.title}</h3>
+                  <h3>
+                    <Link className="service-card-title-link" href={`/services/${service.slug}/`}>
+                      {service.title}
+                    </Link>
+                  </h3>
                   <p>{service.description}</p>
-                  <div className="service-detail">{service.detail} <span aria-hidden="true">↗</span></div>
+                  <Link className="service-detail service-detail-link" href={`/services/${service.slug}/`}>
+                    <span>{service.detail}</span>
+                    <span aria-hidden="true">↗</span>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -108,7 +133,7 @@ export default function HomePage() {
               <p className="eyebrow eyebrow-light"><span className="eyebrow-rule"></span>{siteContent.approach.kicker}</p>
               <h2>{siteContent.approach.title}</h2>
               <p>{siteContent.approach.description}</p>
-              <a className="button button-light" href="#contact">{siteContent.approach.cta} <span aria-hidden="true">↗</span></a>
+              <Link className="button button-light" href="/contact/">{siteContent.approach.cta} <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="steps-list">
               {siteContent.steps.map((step) => (
@@ -135,6 +160,54 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="home-coach-section section-pad" aria-labelledby="home-coach-title">
+          <div className="container home-coach-card">
+            <div className="home-coach-avatar-col">
+              <div className={`coach-avatar coach-avatar-compact${coachContent.leadCoach.photoUrl ? " coach-avatar-photo" : ""}`}>
+                {coachContent.leadCoach.photoUrl ? (
+                  <img
+                    src={coachContent.leadCoach.photoUrl}
+                    alt={coachContent.leadCoach.photoAlt}
+                    width={160}
+                    height={160}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span className="coach-monogram" aria-hidden="true">{coachContent.leadCoach.initials}</span>
+                )}
+              </div>
+              <span className="coach-experience-pill">{coachContent.leadCoach.experienceBadge}</span>
+              <a
+                className="home-coach-orcid"
+                href={coachContent.leadCoach.orcidUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ORCID: {coachContent.leadCoach.orcid} ↗
+              </a>
+            </div>
+            <div className="home-coach-copy">
+              <p className="eyebrow"><span className="eyebrow-rule"></span>Meet your dedicated research coach</p>
+              <h2 id="home-coach-title">{coachContent.leadCoach.name} — PhD Researcher &amp; Research Coach</h2>
+              <p>{coachContent.leadCoach.shortBio}</p>
+              <ul className="coach-tags">
+                {coachContent.leadCoach.expertiseAreas.slice(0, 6).map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+              <div className="coach-actions">
+                <Link className="button button-dark" href="/about/">
+                  Read {coachContent.leadCoach.firstName}&apos;s full profile &amp; publications <span aria-hidden="true">↗</span>
+                </Link>
+                <Link className="text-link" href="/contact/">
+                  Book a session with {coachContent.leadCoach.firstName} <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="arms-section section-pad">
           <div className="container">
             <div className="section-heading heading-centered">
@@ -149,7 +222,7 @@ export default function HomePage() {
                   <div className="arm-symbol" aria-hidden="true">{path.symbol}</div>
                   <h3>{path.title}</h3>
                   <p>{path.description}</p>
-                  <a href={path.href} className="text-link" {...(path.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                  <a href={path.href} className="text-link" {...(path.external ? { target: "_blank", rel: "noopener" } : {})}>
                     {path.linkText} <span aria-hidden="true">↗</span>
                   </a>
                 </article>
@@ -158,60 +231,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="pricing-section section-pad" id="pricing">
-          <div className="container pricing-layout">
-            <div className="pricing-copy">
-              <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.pricing.kicker}</p>
-              <h2>{siteContent.pricing.title}</h2>
-              <p>{siteContent.pricing.description}</p>
-              <p className="pricing-quote-note">{siteContent.pricing.quoteNote}</p>
-              <a className="text-link" href="#contact">Ask for a tailored quote <span aria-hidden="true">↗</span></a>
-            </div>
-            <div className="price-card">
-              <div className="price-card-top"><span>ONE-TO-ONE ADVICE</span><span className="price-mark" aria-hidden="true">✳</span></div>
-              <h3>{siteContent.pricing.freeOffer}</h3>
-              <p className="price-timing">Available through {siteContent.pricing.freeThrough}</p>
-              <div className="price-divider"></div>
-              <p className="price-from">From {siteContent.pricing.paidFrom}</p>
-              <p className="price-amount"><strong>{siteContent.pricing.rate}</strong><span>{siteContent.pricing.rateUnit}</span></p>
-              <p className="refund-promise">{siteContent.pricing.refund}</p>
-              <a className="button button-primary" href="#contact">Request a session <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </section>
-
-        <section className="people-section section-pad" id="people">
-          <div className="container people-layout">
+        <section className="pricing-teaser" aria-labelledby="pricing-teaser-title">
+          <div className="container pricing-teaser-inner">
             <div>
-              <p className="eyebrow"><span className="eyebrow-rule"></span>People before promises</p>
-              <h2>Know who you’ll speak with and what happens next.</h2>
-              <p>First, your enquiry is handled by our sales manager. Before a paid academic session, ask us to confirm who would support you, their relevant subject experience, the agreed scope and the price. We’ll check the fit before you decide.</p>
-              <a className="text-link" href="#contact">Ask about subject fit <span aria-hidden="true">↗</span></a>
+              <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.pricing.kicker}</p>
+              <h2 id="pricing-teaser-title">
+                {siteContent.pricing.freeOffer} through {siteContent.pricing.freeThrough}, then from {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.
+              </h2>
+              <p>{siteContent.pricing.refund} {siteContent.pricing.quoteNote}</p>
             </div>
-            <article className="manager-card">
-              <span className="manager-initials" aria-hidden="true">MA</span>
-              <span className="manager-role">YOUR FIRST POINT OF CONTACT</span>
-              <h3>Micheal Alabi</h3>
-              <p>Sales Manager</p>
-              <a href="https://wa.me/447535655738" target="_blank" rel="noreferrer">Message Micheal on WhatsApp <span aria-hidden="true">↗</span></a>
-              <small>Subject-specialist fit is confirmed for each enquiry; no academic credentials are implied by this contact role.</small>
-            </article>
-          </div>
-        </section>
-
-        <section className="feedback-section section-pad" id="feedback">
-          <div className="container feedback-layout">
-            <div className="feedback-copy">
-              <p className="eyebrow"><span className="eyebrow-rule"></span>Student feedback</p>
-              <h2>Tell us what helped.</h2>
-              <p>Share a written review, rate the person who supported you and tell us your study area. Feedback opens as a WhatsApp draft for you to review and send.</p>
-              <div className="feedback-note">
-                <strong>Your choice matters.</strong>
-                <span>We never publish a review automatically. You can leave publication permission unticked, and we’ll ask before using identifying details.</span>
-              </div>
-              <p className="video-note"><strong>Prefer video?</strong> Open WhatsApp from the form, then attach your video before sending. Please keep names, student IDs and assessment documents out of the recording.</p>
+            <div className="pricing-teaser-actions">
+              <Link className="button button-primary" href="/pricing/">See full pricing &amp; details <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" href="/contact/?support=1%3A1%20advice%20session%20request">Request a session <span aria-hidden="true">↗</span></Link>
             </div>
-            <TestimonialForm />
           </div>
         </section>
 
@@ -221,7 +253,7 @@ export default function HomePage() {
               <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.faq.kicker}</p>
               <h2>{siteContent.faq.title}</h2>
               <p>{siteContent.faq.description}</p>
-              <a className="text-link" href="#contact">{siteContent.faq.cta} <span aria-hidden="true">↗</span></a>
+              <Link className="text-link" href="/contact/">{siteContent.faq.cta} <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="faq-list">
               {siteContent.faqs.map((faq, index) => (
@@ -234,45 +266,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="contact-section section-pad" id="contact">
-          <div className="container contact-grid">
-            <div className="contact-copy">
+        <section className="home-cta section-pad" aria-labelledby="home-cta-title">
+          <div className="container home-cta-layout">
+            <div>
               <p className="eyebrow eyebrow-light"><span className="eyebrow-rule"></span>{siteContent.contact.kicker}</p>
-              <h2>{siteContent.contact.title}</h2>
+              <h2 id="home-cta-title">{siteContent.contact.title}</h2>
               <p>{siteContent.contact.description}</p>
               <div className="contact-promise"><span aria-hidden="true">✳</span><span>{siteContent.contact.promise}</span></div>
-              <div className="contact-manager">
-                <span>Speak with</span>
-                <strong>Micheal Alabi <small>· Sales Manager</small></strong>
-                <a href="https://wa.me/447535655738" target="_blank" rel="noreferrer">WhatsApp 360 Scholar <span aria-hidden="true">↗</span></a>
-                <a className="contact-feedback-link" href="#feedback">Already worked with us? Rate your support <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="home-cta-card">
+              <span className="manager-role">READY WHEN YOU ARE</span>
+              <h3>Prepare an enquiry or speak with our team</h3>
+              <p>Confirm subject-specialist fit, scope and pricing before any paid work begins.</p>
+              <div className="home-cta-actions">
+                <Link className="button button-primary" href="/contact/">Get my tailored plan <span aria-hidden="true">↗</span></Link>
+                <a className="button button-light" href="https://wa.me/447535655738" target="_blank" rel="noreferrer">
+                  WhatsApp Micheal Alabi <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div className="home-cta-links">
+                <a href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a>
+                <Link href="/feedback/">Already worked with us? Rate your support ↗</Link>
               </div>
             </div>
-            <EnquiryForm />
           </div>
         </section>
       </main>
-
-      <footer className="site-footer">
-        <div className="container footer-main">
-          <a className="brand brand-footer" href="#top" aria-label="360 Scholar Research & Learning home">
-            <Image src="/360scholar-mark.svg" alt="" width={38} height={38} className="brand-mark" />
-            <span className="brand-copy"><strong><span>{siteContent.brand.first}</span><span>{siteContent.brand.second}</span></strong><small>{siteContent.brand.division}</small></span>
-          </a>
-          <p>{siteContent.footer.tagline}</p>
-          <a className="footer-publishing" href="https://www.360scholar.org/" target="_blank" rel="noreferrer">
-            {siteContent.footer.publishingLink} <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div className="container footer-bottom">
-          <span>© {new Date().getFullYear()} {siteContent.footer.copyright}</span>
-          <span className="footer-note">{siteContent.footer.note}</span>
-        </div>
-        <div className="container footer-chat-privacy">
-          Live chat is provided by Tidio. Information you share in chat and related interaction data may be processed by Tidio.{" "}
-          <a href="https://www.tidio.com/privacy-policy/" target="_blank" rel="noreferrer">Read Tidio&apos;s privacy policy</a>.
-        </div>
-      </footer>
     </>
   );
 }

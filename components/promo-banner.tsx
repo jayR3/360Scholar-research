@@ -1,18 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { siteContent } from "../site-content";
 
-export function PromoBanner() {
+type OfferStage = "free" | "paid";
+
+export function PromoBanner({ initialStage }: { initialStage: OfferStage }) {
   const [visible, setVisible] = useState(true);
-  const [offerStage, setOfferStage] = useState<"free" | "paid" | null>(null);
+  const [offerStage, setOfferStage] = useState<OfferStage>(initialStage);
 
   useEffect(() => {
-    const isFreePeriod = Date.now() < Date.parse(siteContent.promo.freeUntil);
-    setOfferStage(isFreePeriod ? "free" : "paid");
-  }, []);
+    const currentStage: OfferStage =
+      Date.now() < Date.parse(siteContent.promo.freeUntil) ? "free" : "paid";
+    if (currentStage !== offerStage) {
+      setOfferStage(currentStage);
+    }
+  }, [offerStage]);
 
-  if (!siteContent.promo.enabled || !visible || !offerStage) return null;
+  if (!siteContent.promo.enabled || !visible) return null;
 
   const formatDate = (date: number) => new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
@@ -36,10 +42,10 @@ export function PromoBanner() {
         <span className="promo-spark" aria-hidden="true">✳</span>
         <span className="promo-label">{siteContent.promo.label}</span>
         <span className="promo-message">{message}</span>
-        <a href="#contact" className="promo-link">
+        <Link href="/contact/" className="promo-link">
           {offerStage === "free" ? siteContent.promo.freeLinkText : siteContent.promo.paidLinkText}
           <span aria-hidden="true">↗</span>
-        </a>
+        </Link>
         <button className="promo-close" type="button" aria-label="Dismiss offer" onClick={() => setVisible(false)}>×</button>
       </div>
     </aside>

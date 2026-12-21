@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { siteContent } from "../site-content";
 
@@ -126,7 +127,10 @@ export function TestimonialForm() {
       </label>
 
       <button type="submit" className="button button-primary button-submit">Prepare my feedback <span aria-hidden="true">↗</span></button>
-      <p className="form-status">This site does not store feedback. WhatsApp opens with a draft for you to review and send. A video can be attached there before you press Send. If you do not tick publication permission, the review is marked private.</p>
+      <p className="form-status">
+        This site does not store feedback. WhatsApp opens with a draft for you to review and send. If you do not tick publication permission, the review is marked private. Read our{" "}
+        <Link href="/privacy-policy/">Privacy Policy</Link> and <Link href="/terms-and-conditions/">Terms &amp; Conditions</Link>.
+      </p>
     </form>
   );
 }

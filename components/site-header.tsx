@@ -1,22 +1,25 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { siteContent } from "../site-content";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#top" aria-label="360 Scholar Research & Learning home">
+        <Link className="brand" href="/" aria-label="360 Scholar Research & Learning home" onClick={() => setMenuOpen(false)}>
           <Image src="/360scholar-mark.svg" alt="" width={44} height={44} className="brand-mark" />
           <span className="brand-copy">
             <strong><span>{siteContent.brand.first}</span><span>{siteContent.brand.second}</span></strong>
             <small>{siteContent.brand.division}</small>
           </span>
-        </a>
+        </Link>
 
         <button
           className="menu-toggle"
@@ -30,16 +33,39 @@ export function SiteHeader() {
         </button>
 
         <nav className={`primary-nav${menuOpen ? " nav-open" : ""}`} id="primary-nav" aria-label="Main navigation">
-          <a href="#support" onClick={() => setMenuOpen(false)}>{siteContent.nav.support}</a>
-          <a href="#approach" onClick={() => setMenuOpen(false)}>{siteContent.nav.approach}</a>
-          <a href="#pricing" onClick={() => setMenuOpen(false)}>{siteContent.nav.pricing}</a>
-          <a href="#faq" onClick={() => setMenuOpen(false)}>{siteContent.nav.faq}</a>
-          <a className="nav-secondary" href="https://www.360scholar.org/" target="_blank" rel="noreferrer">
+          <Link
+            href="/services/"
+            aria-current={pathname.startsWith("/services") ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            {siteContent.nav.support}
+          </Link>
+          <Link
+            href="/about/"
+            aria-current={pathname.startsWith("/about") ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            About
+          </Link>
+          <Link
+            href="/pricing/"
+            aria-current={pathname.startsWith("/pricing") ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            {siteContent.nav.pricing}
+          </Link>
+          <Link href="/#faq" onClick={() => setMenuOpen(false)}>{siteContent.nav.faq}</Link>
+          <a className="nav-secondary" href="https://www.360scholar.org/" target="_blank" rel="noopener">
             {siteContent.nav.publishing}
           </a>
-          <a className="button button-small button-dark nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>
+          <Link
+            className="button button-small button-dark nav-cta"
+            href="/contact/"
+            aria-current={pathname.startsWith("/contact") ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
             {siteContent.nav.cta} <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

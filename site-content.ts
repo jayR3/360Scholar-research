@@ -6,7 +6,8 @@ export const siteContent = {
   seo: {
     title: "Academic Coaching for Ambitious Students | 360 Scholar",
     description:
-      "One-to-one academic coaching, research guidance and focused feedback for students with ambitious goals across every discipline."
+      "One-to-one academic coaching, research guidance and focused feedback for students with ambitious goals across every discipline.",
+    lastUpdated: "2026-12-01"
   },
   brand: {
     first: "360",
@@ -123,7 +124,7 @@ export const siteContent = {
     description:
       "Tell us what you’re studying and where you’re stuck—source use, AI rules, spelling or critical analysis. We’ll suggest a practical next step for your own work.",
     promise: "15 years of experience. Your progress and academic integrity come first.",
-    email: "support@360scholar.org"
+    email: " Info@360scholar.org"
   },
   form: {
     nameLabel: "Your name",
@@ -150,9 +151,16 @@ export const siteContent = {
   },
   footer: {
     tagline: "Ambitious goals. Clearer next steps.",
+    publishingHeading: "360 Scholar network",
+    publishingDescription: "Journals, open calls and scholarly publishing from our wider platform.",
     publishingLink: "Explore scholarly publishing",
     copyright: "360 Scholar. All rights reserved.",
-    note: "Research support that keeps your voice at the centre."
+    note: "Research support that keeps your voice at the centre.",
+    socials: [
+      { id: "linkedin", label: "LinkedIn", url: "#" },
+      { id: "facebook", label: "Facebook", url: "https://www.facebook.com/share/1Ex1v9Jm5M/?mibextid=wwXIfr" },
+      { id: "instagram", label: "Instagram", url: "https://www.instagram.com/360scholarresearch" }
+    ]
   },
   subjects: [
     { name: "Business, management & accounting", areas: ["Business", "Management", "Accounting & finance", "Marketing", "Economics"] },
@@ -177,6 +185,7 @@ export const siteContent = {
   },
   services: [
     {
+      slug: "coursework-strategy",
       number: "01",
       tag: "START WITH YOUR BRIEF",
       title: "Coursework & assessment strategy",
@@ -185,6 +194,7 @@ export const siteContent = {
       detail: "Brief · criteria · plan"
     },
     {
+      slug: "methods-and-analysis",
       number: "02",
       tag: "MAKE INFORMED CHOICES",
       title: "Methods & analysis",
@@ -193,6 +203,7 @@ export const siteContent = {
       detail: "Methodology · data · interpretation"
     },
     {
+      slug: "academic-writing-feedback",
       number: "03",
       tag: "STRENGTHEN YOUR WRITING",
       title: "Academic writing feedback",
@@ -201,6 +212,7 @@ export const siteContent = {
       detail: "Analysis · spelling · references"
     },
     {
+      slug: "dissertation-coaching",
       number: "04",
       tag: "KEEP YOUR MOMENTUM",
       title: "Thesis & dissertation coaching",
