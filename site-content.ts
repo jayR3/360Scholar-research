@@ -6,7 +6,8 @@ export const siteContent = {
   seo: {
     title: "360Scholar Research Support | Academic Coaching & Guidance",
     description:
-      "One-to-one academic coaching, research guidance and focused feedback for students with ambitious goals across every discipline."
+      "One-to-one academic coaching, research guidance and focused feedback for students with ambitious goals across every discipline.",
+    lastUpdated: "2026-12-01"
   },
   brand: {
     first: "360",
@@ -31,8 +32,8 @@ export const siteContent = {
   nav: {
     support: "Our support",
     approach: "How it works",
-    pricing: "Pricing",
     faq: "FAQs",
+    pricing: "Pricing",
     cta: "Get started"
   },
   hero: {
@@ -40,9 +41,9 @@ export const siteContent = {
     title: "Aim higher. Submit your strongest work.",
     description:
       "One-to-one academic coaching for ambitious students in every field. Turn your brief and rubric into a sharper plan, strengthen your analysis and submit work that shows what you can do—from coursework to dissertation. We also help you understand AI-use rules, use sources accurately, catch spelling errors and move beyond description into critical analysis.",
-    primaryCta: "Get a tailored plan",
+    primaryCta: "Request a quote",
     secondaryCta: "Explore our support",
-    ctaHint: "Share your subject, goal and deadline. We’ll help you plan the next best step.",
+    ctaHint: "Share your subject and deadline. We’ll confirm fit, availability and price before you decide.",
     pointOne: "15+ years supporting academic progress",
     pointTwo: "Your work. Your achievement.",
     noteTitle: "Aiming higher.",
@@ -71,45 +72,6 @@ export const siteContent = {
     description:
       "Focused sessions turn your questions into a practical path forward, with guidance you can put to work straight away.",
     cta: "Find the right support"
-  },
-  pricing: {
-    kicker: "Straightforward pricing",
-    title: "Choose support that fits your next step.",
-    description:
-      "One-to-one advice starts at £10 per hour. For assessment or thesis coaching, tell us what you need and receive a clear quote before you decide.",
-    note:
-      "Your enquiry does not commit you to a purchase. We confirm availability and the agreed price before support begins.",
-    guarantee:
-      "If you find no value in a paid one-to-one conversation, we promise an immediate 50% refund.",
-    options: [
-      {
-        label: "Focused conversation",
-        title: "One-to-one advice",
-        price: "From £10 / hour",
-        description:
-          "Talk through a research or assessment question and leave with practical next steps.",
-        linkText: "Request a session",
-        featured: true
-      },
-      {
-        label: "Coursework & assessments",
-        title: "Assessment coaching",
-        price: "Clear quote first",
-        description:
-          "Get help interpreting your rubric, planning your response and strengthening your own work.",
-        linkText: "Get a tailored quote",
-        featured: false
-      },
-      {
-        label: "Research projects",
-        title: "Thesis & dissertation coaching",
-        price: "Clear quote first",
-        description:
-          "Set milestones and get focused feedback as you develop your chapters while remaining the author.",
-        linkText: "Get a tailored quote",
-        featured: false
-      }
-    ]
   },
   faq: {
     kicker: "Good to know",
@@ -144,19 +106,76 @@ export const siteContent = {
     messageLabel: "A little more about your goals",
     optionalLabel: "(optional)",
     messagePlaceholder: "What would you like to make progress on?",
-    submit: "Get my tailored plan",
+    submit: "Request support",
     privacyNote:
-      "This page does not create an account or store your details. The button prepares an email; your enquiry is sent only if you choose to send it. Session requests are confirmed by email, not booked automatically.",
+      "The website does not save form entries. Continuing opens WhatsApp or your email app; nothing is sent until you press Send there. Those services process information under their own terms.",
     directEmailLabel: "Prefer email? Write to us directly."
   },
   footer: {
     tagline: "Ambitious goals. Clearer next steps.",
     parentLink: "Visit 360Scholar.org",
     copyright: "360 Scholar. All rights reserved.",
-    note: "Research support that keeps your voice at the centre."
+    note: "Research support that keeps your voice at the centre.",
+    socials: [
+      { id: "linkedin", label: "LinkedIn", url: "#" },
+      { id: "facebook", label: "Facebook", url: "https://www.facebook.com/share/1Ex1v9Jm5M/?mibextid=wwXIfr" },
+      { id: "instagram", label: "Instagram", url: "https://www.instagram.com/360scholarresearch" }
+    ]
+  },
+  subjects: [
+    { name: "Business, management & accounting", areas: ["Business", "Management", "Accounting & finance", "Marketing", "Economics"] },
+    { name: "Law & social sciences", areas: ["Law", "Politics", "Sociology", "Psychology", "Social work"] },
+    { name: "Health & life sciences", areas: ["Nursing", "Public health", "Healthcare", "Biology", "Biomedical science"] },
+    { name: "Computing, data & engineering", areas: ["Computer science", "Data science", "Information systems", "Engineering", "Mathematics"] },
+    { name: "Arts, humanities & education", areas: ["Education", "English & literature", "History", "Media", "Arts & humanities"] },
+    { name: "Other subject", areas: ["Another subject — please describe it"] }
+  ],
+  studyLevels: ["Foundation or access", "Undergraduate", "Postgraduate taught / Master’s", "Doctoral", "Vocational or professional"],
+  pricing: {
+    kicker: "Clear before you commit",
+    title: "Straightforward support pricing.",
+    description: "One-to-one advice starts at £10 per hour. For assessment or thesis coaching, tell us what you need and receive a clear quote before you decide.",
+    note: "Your enquiry does not commit you to a purchase. We confirm availability and the agreed price before support begins.",
+    guarantee: "If you find no value in a paid one-to-one conversation, we promise an immediate 50% refund.",
+    adviceTitle: "One-to-one advice",
+    rate: "£10",
+    rateAmountGBP: 10,
+    rateUnit: "per hour",
+    refund: "If you find no value in a paid advice conversation, we promise an immediate 50% refund.",
+    quoteNote: "Other support is priced around the agreed scope. No paid work starts without your agreement.",
+    options: [
+      {
+        label: "Focused conversation",
+        title: "One-to-one advice",
+        supportOption: "1:1 advice session request",
+        price: "From £10 / hour",
+        description: "Talk through a research or assessment question and leave with practical next steps.",
+        linkText: "Request a session",
+        featured: true
+      },
+      {
+        label: "Coursework & assessments",
+        title: "Assessment coaching",
+        supportOption: "Coursework & assessment planning",
+        price: "Clear quote first",
+        description: "Get help interpreting your rubric, planning your response and strengthening your own work.",
+        linkText: "Get a tailored quote",
+        featured: false
+      },
+      {
+        label: "Research projects",
+        title: "Thesis & dissertation coaching",
+        supportOption: "Thesis or dissertation coaching",
+        price: "Clear quote first",
+        description: "Set milestones and get focused feedback as you develop your chapters while remaining the author.",
+        linkText: "Get a tailored quote",
+        featured: false
+      }
+    ]
   },
   services: [
     {
+      slug: "coursework-strategy",
       number: "01",
       tag: "START WITH YOUR BRIEF",
       title: "Coursework & assessment strategy",
@@ -165,6 +184,7 @@ export const siteContent = {
       detail: "Brief · criteria · plan"
     },
     {
+      slug: "methods-and-analysis",
       number: "02",
       tag: "MAKE INFORMED CHOICES",
       title: "Methods & analysis",
@@ -173,6 +193,7 @@ export const siteContent = {
       detail: "Methodology · data · interpretation"
     },
     {
+      slug: "academic-writing-feedback",
       number: "03",
       tag: "STRENGTHEN YOUR WRITING",
       title: "Academic writing feedback",
@@ -181,6 +202,7 @@ export const siteContent = {
       detail: "Analysis · spelling · references"
     },
     {
+      slug: "dissertation-coaching",
       number: "04",
       tag: "KEEP YOUR MOMENTUM",
       title: "Thesis & dissertation coaching",
@@ -192,21 +214,27 @@ export const siteContent = {
   steps: [
     {
       number: "01",
-      title: "Tell us where you are",
+      title: "Tell us what you need",
       description:
-        "Share your goals, questions and any deadlines. We will start by listening."
+        "Choose a support area, then share your subject, study level, question and deadline. A short summary is enough to begin."
     },
     {
       number: "02",
-      title: "Get a clear recommendation",
+      title: "Check fit, scope and price",
       description:
-        "We’ll suggest a focused session or support option for your goals. You choose whether to proceed."
+        "We confirm whether the request fits our available expertise, who would support you, what is included and the cost before you decide."
     },
     {
       number: "03",
-      title: "Leave with clear next steps",
+      title: "Work through it together",
       description:
-        "Take away practical actions you can apply to your own research or assessment."
+        "Meet for focused one-to-one guidance. You remain the author and make the academic decisions about your own work."
+    },
+    {
+      number: "04",
+      title: "Leave with next steps",
+      description:
+        "Agree practical actions and any follow-up before the session ends. Further support is always your choice."
     }
   ],
   faqs: [
@@ -239,6 +267,21 @@ export const siteContent = {
       question: "Can you guarantee I will pass or get a particular grade?",
       answer:
         "No one can guarantee a mark: your institution assesses your work. We can help you understand the criteria, improve your approach and catch avoidable issues, while you remain the author of what you submit."
+    },
+    {
+      question: "Can you help if my deadline is close?",
+      answer:
+        "Tell us the exact deadline and what is still unfinished. We will check availability and say honestly whether there is enough time to help. Please do not assume a rush request is accepted until we confirm it."
+    },
+    {
+      question: "How do revisions or follow-up work?",
+      answer:
+        "Before paid support begins, we agree what feedback or follow-up is included. Coaching is guidance rather than a rewritten submission. Any extra session or scope is discussed and priced before you choose to continue."
+    },
+    {
+      question: "What happens after I enquire?",
+      answer:
+        "We review the subject, level, support area and deadline you share, then reply with a fit check and a suggested next step. You can ask questions and decide whether to book; an enquiry does not commit you to paid work."
     }
   ]
 } as const;

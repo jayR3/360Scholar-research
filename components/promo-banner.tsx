@@ -5,6 +5,7 @@ import { siteContent } from "../site-content";
 
 export function PromoBanner() {
   const [visible, setVisible] = useState(true);
+
   if (!siteContent.promo.enabled || !visible) return null;
 
   return (
@@ -13,7 +14,7 @@ export function PromoBanner() {
         <span className="promo-spark" aria-hidden="true">✳</span>
         <span className="promo-label">{siteContent.promo.label}</span>
         <span className="promo-message">{siteContent.promo.message}</span>
-        <a href="#contact" className="promo-link">
+        <a href="/contact/" className="promo-link">
           {siteContent.promo.linkText}
           <span aria-hidden="true">↗</span>
         </a>
