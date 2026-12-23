@@ -1,18 +1,16 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { siteContent } from "../site-content";
 
 export function SupportFinder() {
   const [selected, setSelected] = useState("");
+  const router = useRouter();
 
   function chooseSupport(option: string) {
     setSelected(option);
-    window.dispatchEvent(new CustomEvent("360scholar:support-selected", { detail: option }));
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-    window.setTimeout(() => {
-      document.getElementById("support-type")?.focus({ preventScroll: true });
-    }, 450);
+    router.push(`/contact/?support=${encodeURIComponent(option)}`);
   }
 
   return (

@@ -7,7 +7,7 @@ Standalone landing page for 360Scholar's research and learning support services.
 - Edit copy, services, FAQs, contact details, and promotion settings in `site-content.ts`.
 - Turn a discount banner on or off with `siteContent.promo.enabled`; update the offer text, code, and end date in the same file.
 - Change colours, layout, and responsive styles in `app/globals.css`; the colour tokens are in `site-content.ts`.
-- Replace `public/research-consultation-hero.svg` to change the hero image.
+- Replace the `public/research-consultation-hero-{640,960,1200}.{webp,jpg}` assets to change the hero image.
 
 Every change pushed to `main` starts a GitHub Actions build and deploys the static site to GitHub Pages.
 
