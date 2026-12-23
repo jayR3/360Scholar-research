@@ -4,14 +4,14 @@
  */
 export const siteContent = {
   seo: {
-    title: "Academic Coaching for Ambitious Students | 360 Scholar",
+    title: "360Scholar Research Support | Academic Coaching & Guidance",
     description:
       "One-to-one academic coaching, research guidance and focused feedback for students with ambitious goals across every discipline."
   },
   brand: {
     first: "360",
     second: "Scholar",
-    division: "Research & learning"
+    division: "Research support"
   },
   theme: {
     ink: "#0b1f3a",
@@ -23,21 +23,16 @@ export const siteContent = {
   },
   promo: {
     enabled: true,
-    label: "1:1 advice sessions",
-    freeUntil: "2026-12-01T00:00:00Z",
-    freeDurationMinutes: 15,
-    freeMessage: "Free {duration}-minute one-to-one advice sessions are available through {date}.",
-    freeLinkText: "Request your free session",
-    hourlyRateGBP: 10,
-    paidMessage:
-      "From {date}, one-to-one advice sessions start at £{rate} per hour. If you find no value in a paid conversation, we promise an immediate 50% refund.",
-    paidLinkText: "Request a session"
+    label: "One-to-one advice",
+    message:
+      "Sessions start at £10 per hour. If you find no value in a paid conversation, we promise an immediate 50% refund.",
+    linkText: "Request a session"
   },
   nav: {
     support: "Our support",
     approach: "How it works",
+    pricing: "Pricing",
     faq: "FAQs",
-    publishing: "Publishing",
     cta: "Get started"
   },
   hero: {
@@ -48,7 +43,7 @@ export const siteContent = {
     primaryCta: "Get a tailored plan",
     secondaryCta: "Explore our support",
     ctaHint: "Share your subject, goal and deadline. We’ll help you plan the next best step.",
-    pointOne: "10+ years supporting academic progress",
+    pointOne: "15+ years supporting academic progress",
     pointTwo: "Your work. Your achievement.",
     noteTitle: "Aiming higher.",
     noteSubtitle: "A clear plan for stronger work.",
@@ -77,35 +72,42 @@ export const siteContent = {
       "Focused sessions turn your questions into a practical path forward, with guidance you can put to work straight away.",
     cta: "Find the right support"
   },
-  arms: {
-    kicker: "One scholarly community",
-    title: "Two connected ways to move knowledge forward.",
+  pricing: {
+    kicker: "Straightforward pricing",
+    title: "Choose support that fits your next step.",
     description:
-      "Whether you are developing your research or preparing work for publication, 360 Scholar is here for the next step.",
-    paths: [
+      "One-to-one advice starts at £10 per hour. For assessment or thesis coaching, tell us what you need and receive a clear quote before you decide.",
+    note:
+      "Your enquiry does not commit you to a purchase. We confirm availability and the agreed price before support begins.",
+    guarantee:
+      "If you find no value in a paid one-to-one conversation, we promise an immediate 50% refund.",
+    options: [
       {
-        number: "01",
-        status: "Research & learning",
-        symbol: "↗",
-        title: "Research support",
+        label: "Focused conversation",
+        title: "One-to-one advice",
+        price: "From £10 / hour",
         description:
-          "Build your skills, strengthen your thinking and make steady progress on the work that matters to you.",
-        linkText: "Explore support",
-        href: "#support",
-        style: "active",
-        external: false
+          "Talk through a research or assessment question and leave with practical next steps.",
+        linkText: "Request a session",
+        featured: true
       },
       {
-        number: "02",
-        status: "Scholarly publishing",
-        symbol: "⌁",
-        title: "Publishing platform",
+        label: "Coursework & assessments",
+        title: "Assessment coaching",
+        price: "Clear quote first",
         description:
-          "Explore journals, submission guidance and open calls through the 360 Scholar publishing platform.",
-        linkText: "Visit 360 Scholar",
-        href: "https://www.360scholar.org/",
-        style: "publishing",
-        external: true
+          "Get help interpreting your rubric, planning your response and strengthening your own work.",
+        linkText: "Get a tailored quote",
+        featured: false
+      },
+      {
+        label: "Research projects",
+        title: "Thesis & dissertation coaching",
+        price: "Clear quote first",
+        description:
+          "Set milestones and get focused feedback as you develop your chapters while remaining the author.",
+        linkText: "Get a tailored quote",
+        featured: false
       }
     ]
   },
@@ -121,7 +123,7 @@ export const siteContent = {
     title: "A stronger result starts with a clearer next step.",
     description:
       "Tell us what you’re studying and where you’re stuck—source use, AI rules, spelling or critical analysis. We’ll suggest a practical next step for your own work.",
-    promise: "Over a decade of support. Your progress and academic integrity come first.",
+    promise: "15+ years of support. Your progress and academic integrity come first.",
     email: "support@360scholar.org"
   },
   form: {
@@ -149,7 +151,7 @@ export const siteContent = {
   },
   footer: {
     tagline: "Ambitious goals. Clearer next steps.",
-    publishingLink: "Explore scholarly publishing",
+    parentLink: "Visit 360Scholar.org",
     copyright: "360 Scholar. All rights reserved.",
     note: "Research support that keeps your voice at the centre."
   },
@@ -224,9 +226,9 @@ export const siteContent = {
         "Yes. Bring the stage you are at and the questions you need to resolve. Together, we can identify practical next steps."
     },
     {
-      question: "How do online sessions work?",
+      question: "How do sessions and pricing work?",
       answer:
-        "Request a free 15-minute one-to-one advice session through 30 November 2026. After that, sessions start at £10 per hour. We’ll confirm an available time by email. If you find no value in a paid conversation, we promise an immediate 50% refund."
+        "One-to-one advice sessions start at £10 per hour. For assessment or thesis coaching, share your subject, support need and deadline; we will send a clear quote before you decide. We confirm session availability by email. If you find no value in a paid conversation, we promise an immediate 50% refund."
     },
     {
       question: "I’m worried about AI or plagiarism offences. Can you help?",

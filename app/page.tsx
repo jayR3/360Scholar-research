@@ -104,25 +104,28 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="arms-section section-pad">
+        <section className="pricing-section section-pad" id="pricing">
           <div className="container">
             <div className="section-heading heading-centered">
-              <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.arms.kicker}</p>
-              <h2>{siteContent.arms.title}</h2>
-              <p className="section-intro">{siteContent.arms.description}</p>
+              <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.pricing.kicker}</p>
+              <h2>{siteContent.pricing.title}</h2>
+              <p className="section-intro">{siteContent.pricing.description}</p>
             </div>
-            <div className="arms-grid">
-              {siteContent.arms.paths.map((path) => (
-                <article className={`arm-card arm-card-${path.style}`} key={path.number}>
-                  <div className="arm-card-top"><span className="arm-index">{path.number}</span><span className="arm-status">{path.status}</span></div>
-                  <div className="arm-symbol" aria-hidden="true">{path.symbol}</div>
-                  <h3>{path.title}</h3>
-                  <p>{path.description}</p>
-                  <a href={path.href} className="text-link" {...(path.external ? { target: "_blank", rel: "noreferrer" } : {})}>
-                    {path.linkText} <span aria-hidden="true">↗</span>
+            <div className="pricing-grid">
+              {siteContent.pricing.options.map((option) => (
+                <article className={`pricing-card${option.featured ? " pricing-card-featured" : ""}`} key={option.title}>
+                  <p className="pricing-label">{option.label}</p>
+                  <h3>{option.title}</h3>
+                  <p className="pricing-amount">{option.price}</p>
+                  <p className="pricing-description">{option.description}</p>
+                  <a href="#contact" className={option.featured ? "button button-dark pricing-cta" : "text-link pricing-cta"}>
+                    {option.linkText} <span aria-hidden="true">↗</span>
                   </a>
                 </article>
               ))}
+            </div>
+            <div className="pricing-reassurance">
+              <p><strong>{siteContent.pricing.guarantee}</strong> {siteContent.pricing.note}</p>
             </div>
           </div>
         </section>
@@ -166,8 +169,8 @@ export default function HomePage() {
             <span className="brand-copy"><strong><span>{siteContent.brand.first}</span><span>{siteContent.brand.second}</span></strong><small>{siteContent.brand.division}</small></span>
           </a>
           <p>{siteContent.footer.tagline}</p>
-          <a className="footer-publishing" href="https://www.360scholar.org/" target="_blank" rel="noreferrer">
-            {siteContent.footer.publishingLink} <span aria-hidden="true">↗</span>
+          <a className="footer-parent-link" href="https://www.360scholar.org/" target="_blank" rel="noreferrer">
+            {siteContent.footer.parentLink} <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div className="container footer-bottom">
