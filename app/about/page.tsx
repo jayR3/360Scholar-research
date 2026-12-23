@@ -197,9 +197,9 @@ export default function AboutPage() {
           <div className="container">
             <div className="section-heading heading-split">
               <div>
-                <p className="eyebrow eyebrow-light"><span className="eyebrow-rule"></span>Published scholarship</p>
+                <p className="eyebrow eyebrow-light"><span className="eyebrow-rule"></span>Research experience</p>
                 <h2 id="publications-heading" className="service-dark-heading">
-                  Selected publications ({leadCoach.publicationsSummary}).
+                  Selected research work ({leadCoach.publicationsSummary}).
                 </h2>
               </div>
               <p className="section-intro service-dark-intro">

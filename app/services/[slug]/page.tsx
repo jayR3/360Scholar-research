@@ -175,7 +175,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div>
               <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.pricing.kicker}</p>
               <h2 id="service-pricing-title">
-                {siteContent.pricing.freeOffer} through {siteContent.pricing.freeThrough}, then from {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.
+                One-to-one advice starts at {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.
               </h2>
               <p>{siteContent.pricing.refund} {siteContent.pricing.quoteNote}</p>
             </div>

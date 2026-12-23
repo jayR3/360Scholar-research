@@ -198,7 +198,7 @@ export default function HomePage() {
               </ul>
               <div className="coach-actions">
                 <Link className="button button-dark" href="/about/">
-                  Read {coachContent.leadCoach.firstName}&apos;s full profile &amp; publications <span aria-hidden="true">↗</span>
+                  Read {coachContent.leadCoach.firstName}&apos;s profile &amp; credentials <span aria-hidden="true">↗</span>
                 </Link>
                 <Link className="text-link" href="/contact/">
                   Book a session with {coachContent.leadCoach.firstName} <span aria-hidden="true">↗</span>
@@ -208,26 +208,27 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="arms-section section-pad">
+        <section className="pricing-cards-section section-pad" id="pricing" aria-labelledby="home-pricing-title">
           <div className="container">
             <div className="section-heading heading-centered">
-              <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.arms.kicker}</p>
-              <h2>{siteContent.arms.title}</h2>
-              <p className="section-intro">{siteContent.arms.description}</p>
+              <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.pricing.kicker}</p>
+              <h2 id="home-pricing-title">Choose the support that fits your next step.</h2>
+              <p className="section-intro">{siteContent.pricing.description}</p>
             </div>
-            <div className="arms-grid">
-              {siteContent.arms.paths.map((path) => (
-                <article className={`arm-card arm-card-${path.style}`} key={path.number}>
-                  <div className="arm-card-top"><span className="arm-index">{path.number}</span><span className="arm-status">{path.status}</span></div>
-                  <div className="arm-symbol" aria-hidden="true">{path.symbol}</div>
-                  <h3>{path.title}</h3>
-                  <p>{path.description}</p>
-                  <a href={path.href} className="text-link" {...(path.external ? { target: "_blank", rel: "noopener" } : {})}>
-                    {path.linkText} <span aria-hidden="true">↗</span>
-                  </a>
+            <div className="pricing-options-grid">
+              {siteContent.pricing.options.map((option) => (
+                <article className={`pricing-option-card${option.featured ? " pricing-option-featured" : ""}`} key={option.title}>
+                  <span className="pricing-option-label">{option.label}</span>
+                  <h3>{option.title}</h3>
+                  <p className="pricing-option-price">{option.price}</p>
+                  <p>{option.description}</p>
+                  <Link className="text-link" href={`/contact/?support=${encodeURIComponent(option.supportOption)}`}>
+                    {option.linkText} <span aria-hidden="true">↗</span>
+                  </Link>
                 </article>
               ))}
             </div>
+            <p className="pricing-options-note">{siteContent.pricing.note} {siteContent.pricing.guarantee}</p>
           </div>
         </section>
 
@@ -236,7 +237,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.pricing.kicker}</p>
               <h2 id="pricing-teaser-title">
-                {siteContent.pricing.freeOffer} through {siteContent.pricing.freeThrough}, then from {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.
+                One-to-one advice starts at {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.
               </h2>
               <p>{siteContent.pricing.refund} {siteContent.pricing.quoteNote}</p>
             </div>
@@ -279,7 +280,7 @@ export default function HomePage() {
               <h3>Prepare an enquiry or speak with our team</h3>
               <p>Confirm subject-specialist fit, scope and pricing before any paid work begins.</p>
               <div className="home-cta-actions">
-                <Link className="button button-primary" href="/contact/">Get my tailored plan <span aria-hidden="true">↗</span></Link>
+                <Link className="button button-primary" href="/contact/">Request a quote <span aria-hidden="true">↗</span></Link>
                 <a className="button button-light" href="https://wa.me/447535655738" target="_blank" rel="noreferrer">
                   WhatsApp Micheal Alabi <span aria-hidden="true">↗</span>
                 </a>

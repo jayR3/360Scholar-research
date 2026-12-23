@@ -82,13 +82,13 @@ export default function ServicesIndexPage() {
             <div>
               <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.pricing.kicker}</p>
               <h2 id="services-pricing-title">
-                {siteContent.pricing.freeOffer} through {siteContent.pricing.freeThrough}, then from {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.
+                One-to-one advice starts at {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.
               </h2>
               <p>{siteContent.pricing.refund} {siteContent.pricing.quoteNote}</p>
             </div>
             <div className="pricing-teaser-actions">
               <Link className="button button-primary" href="/pricing/">See full pricing <span aria-hidden="true">↗</span></Link>
-              <Link className="text-link" href="/contact/">Get a tailored plan <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" href="/contact/">Request a quote <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
         </section>

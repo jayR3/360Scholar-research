@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://research.360scholar.org"),
-  applicationName: "360 Scholar Research & Learning",
+  applicationName: "360 Scholar Research Support",
   authors: [{ name: "360 Scholar Research", url: "https://research.360scholar.org/" }],
   creator: "360 Scholar Research",
   publisher: "360 Scholar",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    siteName: "360 Scholar Research & Learning",
+    siteName: "360 Scholar Research Support",
     type: "website",
     locale: "en_GB",
     title: siteContent.seo.title,
@@ -83,14 +83,11 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const initialPromoStage =
-    Date.now() < Date.parse(siteContent.promo.freeUntil) ? "free" : "paid";
-
   return (
     <html lang="en-GB" className={`${dmSans.variable} ${manrope.variable}`} style={themeStyles}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
-        <PromoBanner initialStage={initialPromoStage} />
+        <PromoBanner />
         <SiteHeader />
         {children}
         <SiteFooter />

@@ -191,7 +191,7 @@ export const servicePages: readonly ServicePageData[] = [
       {
         question: "How is ongoing dissertation coaching priced?",
         answer:
-          "You can begin with a 1:1 advice session (free for 15 minutes through 30 November 2026, then from £10 per hour from 1 December 2026). For multi-chapter coaching or written draft feedback, we agree the exact scope and total fee in writing before any paid work starts."
+          "One-to-one advice starts at £10 per hour. For multi-chapter coaching or written draft feedback, we agree the exact scope and total fee in writing before any paid work starts."
       }
     ]
   },

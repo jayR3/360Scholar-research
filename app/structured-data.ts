@@ -10,7 +10,7 @@ const WEBSITE_ID = `${BASE_URL}#website`;
 const WEBPAGE_ID = `${BASE_URL}#webpage`;
 const SERVICE_ID = `${BASE_URL}#service`;
 const FAQ_ID = `${BASE_URL}#faq`;
-const ORG_NAME = "360 Scholar Research & Learning";
+const ORG_NAME = "360 Scholar Research Support";
 
 type BreadcrumbItem = {
   name: string;
@@ -34,23 +34,13 @@ function buildAdviceOffers() {
   return [
     {
       "@type": "Offer",
-      name: siteContent.pricing.freeOffer,
-      description: `Free ${siteContent.promo.freeDurationMinutes}-minute one-to-one academic advice session available through ${siteContent.pricing.freeThrough}.`,
-      price: 0,
+      name: siteContent.pricing.adviceTitle,
+      description: `One-to-one academic advice sessions start at ${siteContent.pricing.rate} ${siteContent.pricing.rateUnit}. ${siteContent.pricing.refund}`,
+      price: siteContent.pricing.rateAmountGBP,
       priceCurrency: "GBP",
-      validThrough: siteContent.promo.freeUntil,
-      url: `${BASE_URL}pricing/`
-    },
-    {
-      "@type": "Offer",
-      name: "One-to-one advice session (hourly)",
-      description: `One-to-one academic advice sessions starting at ${siteContent.pricing.rate} ${siteContent.pricing.rateUnit} from ${siteContent.pricing.paidFrom}. ${siteContent.pricing.refund}`,
-      price: siteContent.promo.hourlyRateGBP,
-      priceCurrency: "GBP",
-      validFrom: siteContent.promo.freeUntil,
       priceSpecification: {
         "@type": "UnitPriceSpecification",
-        price: siteContent.promo.hourlyRateGBP,
+        price: siteContent.pricing.rateAmountGBP,
         priceCurrency: "GBP",
         unitCode: "HUR",
         unitText: "hour"
@@ -226,7 +216,7 @@ export function buildPricingStructuredData(title: string, description: string) {
         about: { "@id": ORG_ID },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: `${BASE_URL}og-pricing.jpg`,
+          url: `${BASE_URL}og-image.jpg`,
           width: 1200,
           height: 630
         },

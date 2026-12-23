@@ -49,7 +49,7 @@ export const coachContent = {
   seo: {
     title: "James Success Odubia — Research Coach",
     description:
-      "Meet James Success Odubia, PhD researcher, published author and UK dissertation adviser leading 1:1 academic coaching at 360 Scholar Research.",
+      "Meet James Success Odubia, PhD researcher and UK dissertation adviser leading one-to-one academic coaching at 360 Scholar Research.",
     imageUrl: "/og-about.jpg",
     imageAlt: "James Success Odubia — PhD Researcher & Research Coach at 360 Scholar Research"
   },
@@ -58,7 +58,7 @@ export const coachContent = {
     title: "James Success Odubia",
     subtitle: "PhD Researcher & Research Coach",
     lede:
-      "Department of Health Promotion & Education, Faculty of Public Health, College of Medicine, University of Ibadan — bringing active doctoral research, UK dissertation advising and published scholarship to every one-to-one coaching session."
+      "Department of Health Promotion & Education, Faculty of Public Health, College of Medicine, University of Ibadan — bringing active doctoral research and UK dissertation advising to every one-to-one coaching session."
   },
   leadCoach: {
     name: "James Success Odubia",
@@ -72,10 +72,10 @@ export const coachContent = {
     orcidUrl: "https://orcid.org/0000-0002-0924-6133",
     photoUrl: "",
     photoAlt: "James Success Odubia, PhD Researcher and Research Coach at 360 Scholar Research",
-    experienceBadge: "PhD Researcher · Published Author (7 Articles + 1 Textbook)",
+    experienceBadge: "PhD Researcher · Academic Coach",
     headline: "Frontline doctoral research experience, focused on your progress.",
     shortBio:
-      "As a PhD researcher in Public Health (University of Ibadan) and Lecturer & Research Adviser supervising final-year UK undergraduate dissertations, James brings active published scholarship directly into one-to-one coaching across methodology, critical writing and thesis development.",
+      "As a PhD researcher in Public Health (University of Ibadan) and Lecturer & Research Adviser supervising final-year UK undergraduate dissertations, James brings current research and teaching experience to one-to-one coaching across methodology, critical writing and thesis development.",
     bio: [
       "James Success Odubia is a dedicated researcher with a strong commitment to advancing public health through health promotion and evidence-based research. His scholarly vision is informed by the conviction that research provides a vital framework for reflecting on the past, sustaining the present, and projecting into the future.",
       "As a PhD researcher at the University of Ibadan's Faculty of Public Health, James brings frontline academic experience to every coaching session—from research design and methodology to academic writing, critical analysis, and thesis development. He has guided undergraduate students through their final dissertations and understands the pressures of studying at every level, from undergraduate to doctoral.",

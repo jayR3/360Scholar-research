@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "360 Scholar Research & Learning",
+    name: "360 Scholar Research Support",
     short_name: "360 Scholar",
     description: siteContent.seo.description,
     start_url: "/",

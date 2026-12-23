@@ -4,7 +4,7 @@
  */
 export const siteContent = {
   seo: {
-    title: "Academic Coaching for Ambitious Students | 360 Scholar",
+    title: "360Scholar Research Support | Academic Coaching & Guidance",
     description:
       "One-to-one academic coaching, research guidance and focused feedback for students with ambitious goals across every discipline.",
     lastUpdated: "2026-12-01"
@@ -12,7 +12,7 @@ export const siteContent = {
   brand: {
     first: "360",
     second: "Scholar",
-    division: "Research & learning"
+    division: "Research support"
   },
   theme: {
     ink: "#0b1f3a",
@@ -24,21 +24,15 @@ export const siteContent = {
   },
   promo: {
     enabled: true,
-    label: "1:1 advice sessions",
-    freeUntil: "2026-12-01T00:00:00Z",
-    freeDurationMinutes: 15,
-    freeMessage: "Free {duration}-minute one-to-one advice sessions are available through {date}.",
-    freeLinkText: "Request your free session",
-    hourlyRateGBP: 10,
-    paidMessage:
-      "From {date}, one-to-one advice sessions start at £{rate} per hour. If you find no value in a paid conversation, we promise an immediate 50% refund.",
-    paidLinkText: "Request a session"
+    label: "One-to-one advice",
+    message:
+      "Sessions start at £10 per hour. If you find no value in a paid conversation, we promise an immediate 50% refund.",
+    linkText: "Request a session"
   },
   nav: {
     support: "Our support",
     approach: "How it works",
     faq: "FAQs",
-    publishing: "Publish with us",
     pricing: "Pricing",
     cta: "Get started"
   },
@@ -47,10 +41,10 @@ export const siteContent = {
     title: "Aim higher. Submit your strongest work.",
     description:
       "One-to-one academic coaching for ambitious students in every field. Turn your brief and rubric into a sharper plan, strengthen your analysis and submit work that shows what you can do—from coursework to dissertation. We also help you understand AI-use rules, use sources accurately, catch spelling errors and move beyond description into critical analysis.",
-    primaryCta: "Get a tailored plan",
+    primaryCta: "Request a quote",
     secondaryCta: "Explore our support",
-    ctaHint: "Share your subject, goal and deadline. We’ll help you plan the next best step.",
-    pointOne: "15 years supporting academic progress",
+    ctaHint: "Share your subject and deadline. We’ll confirm fit, availability and price before you decide.",
+    pointOne: "15+ years supporting academic progress",
     pointTwo: "Your work. Your achievement.",
     noteTitle: "Aiming higher.",
     noteSubtitle: "A clear plan for stronger work.",
@@ -79,38 +73,6 @@ export const siteContent = {
       "Focused sessions turn your questions into a practical path forward, with guidance you can put to work straight away.",
     cta: "Find the right support"
   },
-  arms: {
-    kicker: "One scholarly community",
-    title: "Two connected ways to move knowledge forward.",
-    description:
-      "Whether you are developing your research or preparing work for publication, 360 Scholar is here for the next step.",
-    paths: [
-      {
-        number: "01",
-        status: "Research & learning",
-        symbol: "↗",
-        title: "Research support",
-        description:
-          "Build your skills, strengthen your thinking and make steady progress on the work that matters to you.",
-        linkText: "Explore support",
-        href: "#support",
-        style: "active",
-        external: false
-      },
-      {
-        number: "02",
-        status: "Scholarly publishing",
-        symbol: "⌁",
-        title: "Publishing platform",
-        description:
-          "Explore journals, submission guidance and open calls through the 360 Scholar publishing platform.",
-        linkText: "Visit 360 Scholar",
-        href: "https://www.360scholar.org/",
-        style: "publishing",
-        external: true
-      }
-    ]
-  },
   faq: {
     kicker: "Good to know",
     title: "A few helpful answers.",
@@ -123,8 +85,8 @@ export const siteContent = {
     title: "A stronger result starts with a clearer next step.",
     description:
       "Tell us what you’re studying and where you’re stuck—source use, AI rules, spelling or critical analysis. We’ll suggest a practical next step for your own work.",
-    promise: "15 years of experience. Your progress and academic integrity come first.",
-    email: " Info@360scholar.org"
+    promise: "15+ years of support. Your progress and academic integrity come first.",
+    email: "support@360scholar.org"
   },
   form: {
     nameLabel: "Your name",
@@ -144,16 +106,14 @@ export const siteContent = {
     messageLabel: "A little more about your goals",
     optionalLabel: "(optional)",
     messagePlaceholder: "What would you like to make progress on?",
-    submit: "Get my tailored plan",
+    submit: "Request support",
     privacyNote:
       "The website does not save form entries. Continuing opens WhatsApp or your email app; nothing is sent until you press Send there. Those services process information under their own terms.",
     directEmailLabel: "Prefer email? Write to us directly."
   },
   footer: {
     tagline: "Ambitious goals. Clearer next steps.",
-    publishingHeading: "360 Scholar network",
-    publishingDescription: "Journals, open calls and scholarly publishing from our wider platform.",
-    publishingLink: "Explore scholarly publishing",
+    parentLink: "Visit 360Scholar.org",
     copyright: "360 Scholar. All rights reserved.",
     note: "Research support that keeps your voice at the centre.",
     socials: [
@@ -173,15 +133,45 @@ export const siteContent = {
   studyLevels: ["Foundation or access", "Undergraduate", "Postgraduate taught / Master’s", "Doctoral", "Vocational or professional"],
   pricing: {
     kicker: "Clear before you commit",
-    title: "Straightforward session pricing.",
-    description: "Ask for a quote for any wider coaching or written feedback. We confirm the scope and total before you agree to proceed.",
-    freeThrough: "30 November 2026",
-    paidFrom: "1 December 2026",
-    freeOffer: "15-minute one-to-one advice session",
+    title: "Straightforward support pricing.",
+    description: "One-to-one advice starts at £10 per hour. For assessment or thesis coaching, tell us what you need and receive a clear quote before you decide.",
+    note: "Your enquiry does not commit you to a purchase. We confirm availability and the agreed price before support begins.",
+    guarantee: "If you find no value in a paid one-to-one conversation, we promise an immediate 50% refund.",
+    adviceTitle: "One-to-one advice",
     rate: "£10",
+    rateAmountGBP: 10,
     rateUnit: "per hour",
     refund: "If you find no value in a paid advice conversation, we promise an immediate 50% refund.",
-    quoteNote: "Other support is priced around the agreed scope. No paid work starts without your agreement."
+    quoteNote: "Other support is priced around the agreed scope. No paid work starts without your agreement.",
+    options: [
+      {
+        label: "Focused conversation",
+        title: "One-to-one advice",
+        supportOption: "1:1 advice session request",
+        price: "From £10 / hour",
+        description: "Talk through a research or assessment question and leave with practical next steps.",
+        linkText: "Request a session",
+        featured: true
+      },
+      {
+        label: "Coursework & assessments",
+        title: "Assessment coaching",
+        supportOption: "Coursework & assessment planning",
+        price: "Clear quote first",
+        description: "Get help interpreting your rubric, planning your response and strengthening your own work.",
+        linkText: "Get a tailored quote",
+        featured: false
+      },
+      {
+        label: "Research projects",
+        title: "Thesis & dissertation coaching",
+        supportOption: "Thesis or dissertation coaching",
+        price: "Clear quote first",
+        description: "Set milestones and get focused feedback as you develop your chapters while remaining the author.",
+        linkText: "Get a tailored quote",
+        featured: false
+      }
+    ]
   },
   services: [
     {
@@ -264,9 +254,9 @@ export const siteContent = {
         "Yes. Bring the stage you are at and the questions you need to resolve. Together, we can identify practical next steps."
     },
     {
-      question: "How do online sessions work?",
+      question: "How do sessions and pricing work?",
       answer:
-        "Request a free 15-minute one-to-one advice session through 30 November 2026. After that, sessions start at £10 per hour. We’ll confirm an available time by email. If you find no value in a paid conversation, we promise an immediate 50% refund."
+        "One-to-one advice sessions start at £10 per hour. For assessment or thesis coaching, share your subject, support need and deadline; we will send a clear quote before you decide. We confirm session availability by email. If you find no value in a paid conversation, we promise an immediate 50% refund."
     },
     {
       question: "I’m worried about AI or plagiarism offences. Can you help?",
@@ -295,4 +285,3 @@ export const siteContent = {
     }
   ]
 } as const;
-

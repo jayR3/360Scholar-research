@@ -6,16 +6,16 @@ import { siteContent } from "../../site-content";
 import { buildPageMetadata } from "../seo";
 import { buildPricingStructuredData } from "../structured-data";
 
-const PAGE_TITLE = "Academic Coaching Pricing & 1:1 Sessions";
+const PAGE_TITLE = "Academic Support Pricing & 1:1 Sessions";
 const PAGE_DESCRIPTION =
-  "Transparent academic coaching pricing: free 15-minute 1:1 advice sessions through 30 November 2026, £10/hour from 1 December 2026 and a 50% refund promise.";
+  "Transparent academic support pricing: one-to-one advice from £10 per hour, with tailored quotes for assessment and thesis coaching.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/pricing/",
-  imageUrl: "/og-pricing.jpg",
-  imageAlt: "360 Scholar academic coaching pricing — free 15-minute session and £10 per hour from 1 December 2026"
+  imageUrl: "/og-image.jpg",
+  imageAlt: "360 Scholar academic support pricing — one-to-one advice from £10 per hour"
 });
 
 export default function PricingPage() {
@@ -42,17 +42,14 @@ export default function PricingPage() {
           <div className="container pricing-layout">
             <div className="pricing-copy">
               <p className="eyebrow"><span className="eyebrow-rule"></span>Transparent from the start</p>
-              <h2 id="pricing-overview-title">Start with a focused advice conversation—or request a scoped quote.</h2>
+              <h2 id="pricing-overview-title">Start with focused advice—or ask for a clear quote.</h2>
               <p>{siteContent.pricing.description}</p>
               <p className="pricing-quote-note">{siteContent.pricing.quoteNote}</p>
               <Link className="text-link" href="/contact/">Ask for a tailored quote <span aria-hidden="true">↗</span></Link>
             </div>
             <aside className="price-card" aria-labelledby="price-card-title">
               <div className="price-card-top"><span>ONE-TO-ONE ADVICE</span><span className="price-mark" aria-hidden="true">✳</span></div>
-              <h3 id="price-card-title">{siteContent.pricing.freeOffer}</h3>
-              <p className="price-timing">Available through {siteContent.pricing.freeThrough}</p>
-              <div className="price-divider"></div>
-              <p className="price-from">From {siteContent.pricing.paidFrom}</p>
+              <h3 id="price-card-title">{siteContent.pricing.adviceTitle}</h3>
               <p className="price-amount"><strong>{siteContent.pricing.rate}</strong><span>{siteContent.pricing.rateUnit}</span></p>
               <p className="refund-promise">{siteContent.pricing.refund}</p>
               <Link className="button button-primary" href="/contact/?support=1%3A1%20advice%20session%20request">
@@ -72,7 +69,7 @@ export default function PricingPage() {
               <article className="breakdown-card">
                 <span className="choice-index">01</span>
                 <h3>1:1 Advice Sessions</h3>
-                <p>Focused online guidance to clarify your brief, choose a research method, or plan next steps. Free for 15 minutes through {siteContent.pricing.freeThrough}, then from {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.</p>
+                <p>Focused online guidance to clarify your brief, choose a research method or plan next steps. One-to-one advice starts at {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.</p>
               </article>
               <article className="breakdown-card">
                 <span className="choice-index">02</span>

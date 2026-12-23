@@ -59,7 +59,7 @@ export const privacyPolicyDoc: LegalDocument = {
       id: "who-we-are",
       heading: "1. Who We Are",
       paragraphs: [
-        "360 Scholar Research is an academic coaching and support service operated under the 360 Scholar group (360scholar.org). Our coaching service is accessible at research.360scholar.org. For any privacy-related enquiries, please contact us at  Info@360scholar.org or via WhatsApp as listed on the website."
+        "360 Scholar Research is an academic coaching and support service operated under the 360 Scholar group (360scholar.org). Our coaching service is accessible at research.360scholar.org. For any privacy-related enquiries, please contact us at info@360scholar.org or via WhatsApp as listed on the website."
       ]
     },
     {
@@ -155,7 +155,7 @@ export const privacyPolicyDoc: LegalDocument = {
         "Object to or restrict our processing of your data."
       ],
       afterBullets: [
-        "To exercise any of these rights, please contact us at  Info@360scholar.org"
+        "To exercise any of these rights, please contact us at info@360scholar.org"
       ]
     },
     {
@@ -179,7 +179,7 @@ export const privacyPolicyDoc: LegalDocument = {
         "If you have any questions about this Privacy Policy or how we handle your data, please contact us:"
       ],
       bullets: [
-        "Email:  Info@360scholar.org",
+        "Email: info@360scholar.org",
         "Website: research.360scholar.org"
       ]
     }
@@ -193,9 +193,9 @@ export const termsAndConditionsDoc: LegalDocument = {
   title: "Terms and Conditions",
   summary:
     "Please read these Terms and Conditions carefully before using our academic coaching services. By contacting us, booking a session or using the website at research.360scholar.org, you agree to be bound by these terms.",
-  lastUpdated: "1 December 2026",
-  effectiveDate: "1 December 2026",
-  lastUpdatedIso: "2026-12-01",
+  lastUpdated: "23 December 2026",
+  effectiveDate: "23 December 2026",
+  lastUpdatedIso: "2026-12-23",
   isDraft: false,
   seo: {
     title: "Terms and Conditions",
@@ -213,7 +213,7 @@ export const termsAndConditionsDoc: LegalDocument = {
       id: "about-us",
       heading: "1. About Us",
       paragraphs: [
-        "360 Scholar Research is an academic coaching and guidance service operated under the 360 Scholar group. We provide one-to-one academic support across a range of subjects and study levels. We are reachable at  Info@360scholar.org and via WhatsApp as listed on our website."
+        "360 Scholar Research is an academic coaching and guidance service operated under the 360 Scholar group. We provide one-to-one academic support across a range of subjects and study levels. We are reachable at info@360scholar.org and via WhatsApp as listed on our website."
       ]
     },
     {
@@ -243,8 +243,7 @@ export const termsAndConditionsDoc: LegalDocument = {
       id: "pricing-and-payment",
       heading: "4. Pricing and Payment",
       paragraphs: [
-        "Free Introductory Offer: A 15-minute one-to-one advice session is available free of charge through 30 November 2026. After this date, the standard rate of £10 per hour applies to advice sessions.",
-        "Wider coaching packages, written feedback, or bespoke support are priced on a case-by-case basis. No paid work begins without prior agreement on scope and cost. We will confirm pricing with you in writing (via email or WhatsApp) before any chargeable session or service commences."
+        "One-to-one advice sessions start at £10 per hour. Wider coaching packages, written feedback, or bespoke support are priced on a case-by-case basis. No paid work begins without prior agreement on scope and cost. We will confirm pricing with you in writing (via email or WhatsApp) before any chargeable session or service commences."
       ]
     },
     {
@@ -255,9 +254,8 @@ export const termsAndConditionsDoc: LegalDocument = {
       ],
       bullets: [
         "You must notify us immediately at the end of the session, via WhatsApp or email, stating that the session provided no value.",
-        "Refunds are assessed on a case-by-case basis and are at the discretion of 360 Scholar Research.",
         "The refund applies only to paid one-to-one advice sessions and not to bespoke coaching packages or written feedback services, unless separately agreed.",
-        "Refunds will be issued via the original payment method within a reasonable timeframe."
+        "We will initiate the 50% refund immediately using the original payment method. Your bank or payment provider may take additional time to show the funds."
       ],
       afterBullets: [
         "This refund policy does not affect your statutory rights."
@@ -324,7 +322,7 @@ export const termsAndConditionsDoc: LegalDocument = {
         "If you have any questions about these Terms and Conditions, please contact us:"
       ],
       bullets: [
-        "Email:  Info@360scholar.org",
+        "Email: info@360scholar.org",
         "Website: research.360scholar.org"
       ]
     }

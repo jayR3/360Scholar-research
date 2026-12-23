@@ -109,7 +109,7 @@ export function EnquiryForm() {
       <label htmlFor="contact-method">How would you like to contact us?</label>
       <select id="contact-method" name="contact-method" value={contactMethod} onChange={(event) => setContactMethod(event.target.value)}>
         <option value="WhatsApp">WhatsApp · Micheal Alabi, Sales Manager</option>
-        <option value="Email">Email ·  micheal.alabi@360scholar.org </option>
+        <option value="Email">Email · support@360scholar.org</option>
       </select>
 
       <button type="submit" className="button button-primary button-submit">

@@ -35,7 +35,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand-col">
-          <Link className="brand brand-footer" href="/" aria-label="360 Scholar Research & Learning home">
+          <Link className="brand brand-footer" href="/" aria-label="360 Scholar Research Support home">
             <Image src="/360scholar-mark.svg" alt="" width={38} height={38} className="brand-mark" />
             <span className="brand-copy">
               <strong><span>{siteContent.brand.first}</span><span>{siteContent.brand.second}</span></strong>
@@ -101,11 +101,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="footer-col">
-          <h2 className="footer-heading">{siteContent.footer.publishingHeading}</h2>
-          <p className="footer-col-text">{siteContent.footer.publishingDescription}</p>
-          <a className="footer-publishing" href="https://www.360scholar.org/" target="_blank" rel="noopener">
-            {siteContent.footer.publishingLink} <span aria-hidden="true">↗</span>
-          </a>
+          <h2 className="footer-heading">Contact</h2>
           <ul className="footer-list footer-direct-contact">
             <li><a href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a></li>
             <li>
@@ -113,6 +109,7 @@ export function SiteFooter() {
                 WhatsApp enquiry <span aria-hidden="true">↗</span>
               </a>
             </li>
+            <li><a className="footer-publishing" href="https://www.360scholar.org/" target="_blank" rel="noopener">{siteContent.footer.parentLink} <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const SITE_NAME = "360 Scholar Research & Learning";
+const SITE_NAME = "360 Scholar Research Support";
 const DEFAULT_OG_IMAGE = {
   url: "/og-image.jpg",
   width: 1200,
