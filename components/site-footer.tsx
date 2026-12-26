@@ -26,6 +26,12 @@ function SocialIcon({ id }: { id: SocialId }) {
           <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
         </svg>
       );
+    case "tiktok":
+      return (
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69A4.83 4.83 0 0 1 16.01 5.05A4.83 4.83 0 0 1 14.8 2H11.55V15.67A2.89 2.89 0 0 1 8.67 18.55A2.89 2.89 0 0 1 5.78 15.67A2.89 2.89 0 0 1 8.67 12.78C8.97 12.78 9.26 12.83 9.53 12.92V9.58A6.24 6.24 0 0 0 8.67 9.52A6.16 6.16 0 0 0 2.5 15.67A6.16 6.16 0 0 0 8.67 21.82A6.16 6.16 0 0 0 14.82 15.67V8.73A8.16 8.16 0 0 0 19.59 10.26V6.69Z" />
+        </svg>
+      );
   }
 }
 
@@ -35,7 +41,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand-col">
-          <Link className="brand brand-footer" href="/" aria-label="360 Scholar Research & Learning home">
+          <Link className="brand brand-footer" href="/" aria-label="360 Scholar Research Support home">
             <Image src="/360scholar-mark.svg" alt="" width={38} height={38} className="brand-mark" />
             <span className="brand-copy">
               <strong><span>{siteContent.brand.first}</span><span>{siteContent.brand.second}</span></strong>
@@ -101,12 +107,8 @@ export function SiteFooter() {
         </nav>
 
         <div className="footer-col">
-          <h2 className="footer-heading">{siteContent.footer.publishingHeading}</h2>
-          <p className="footer-col-text">{siteContent.footer.publishingDescription}</p>
-          <a className="footer-publishing" href="https://www.360scholar.org/" target="_blank" rel="noopener">
-            {siteContent.footer.publishingLink} <span aria-hidden="true">↗</span>
-          </a>
-          <ul className="footer-list footer-direct-contact">
+          <h2 className="footer-heading">Contact</h2>
+          <ul className="footer-list">
             <li><a href={`mailto:${siteContent.contact.email}`}>{siteContent.contact.email}</a></li>
             <li>
               <a href="https://wa.me/447535655738" target="_blank" rel="noopener noreferrer">
@@ -114,6 +116,12 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
+          <p className="footer-parent-link">
+            Part of{" "}
+            <a href="https://www.360scholar.org/" target="_blank" rel="noopener">
+              {siteContent.footer.parentLabel} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
         </div>
       </div>
 

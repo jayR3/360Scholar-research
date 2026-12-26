@@ -208,23 +208,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="arms-section section-pad">
+        <section className="arms-section section-pad" aria-labelledby="coaching-options-title">
           <div className="container">
             <div className="section-heading heading-centered">
-              <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.arms.kicker}</p>
-              <h2>{siteContent.arms.title}</h2>
-              <p className="section-intro">{siteContent.arms.description}</p>
+              <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.coachingOptions.kicker}</p>
+              <h2 id="coaching-options-title">{siteContent.coachingOptions.title}</h2>
+              <p className="section-intro">{siteContent.coachingOptions.description}</p>
             </div>
             <div className="arms-grid">
-              {siteContent.arms.paths.map((path) => (
-                <article className={`arm-card arm-card-${path.style}`} key={path.number}>
-                  <div className="arm-card-top"><span className="arm-index">{path.number}</span><span className="arm-status">{path.status}</span></div>
-                  <div className="arm-symbol" aria-hidden="true">{path.symbol}</div>
-                  <h3>{path.title}</h3>
-                  <p>{path.description}</p>
-                  <a href={path.href} className="text-link" {...(path.external ? { target: "_blank", rel: "noopener" } : {})}>
-                    {path.linkText} <span aria-hidden="true">↗</span>
-                  </a>
+              {siteContent.coachingOptions.options.map((option) => (
+                <article className={`arm-card arm-card-${option.style}`} key={option.number}>
+                  <div className="arm-card-top"><span className="arm-index">{option.number}</span><span className="arm-status">{option.status}</span></div>
+                  <div className="arm-symbol" aria-hidden="true">{option.symbol}</div>
+                  <h3>{option.title}</h3>
+                  <p>{option.description}</p>
+                  <Link href={option.href} className="text-link">
+                    {option.linkText} <span aria-hidden="true">↗</span>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -236,7 +236,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow"><span className="eyebrow-rule"></span>{siteContent.pricing.kicker}</p>
               <h2 id="pricing-teaser-title">
-                {siteContent.pricing.freeOffer} through {siteContent.pricing.freeThrough}, then from {siteContent.pricing.rate} {siteContent.pricing.rateUnit}.
+                {siteContent.pricing.offerTitle} from {siteContent.pricing.rate} {siteContent.pricing.rateUnit} — or request a tailored quote.
               </h2>
               <p>{siteContent.pricing.refund} {siteContent.pricing.quoteNote}</p>
             </div>
