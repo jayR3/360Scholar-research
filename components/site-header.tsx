@@ -13,7 +13,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="brand" href="/" aria-label="360 Scholar Research & Learning home" onClick={() => setMenuOpen(false)}>
+        <Link className="brand" href="/" aria-label="360 Scholar Research Support home" onClick={() => setMenuOpen(false)}>
           <Image src="/360scholar-mark.svg" alt="" width={44} height={44} className="brand-mark" />
           <span className="brand-copy">
             <strong><span>{siteContent.brand.first}</span><span>{siteContent.brand.second}</span></strong>
@@ -55,9 +55,6 @@ export function SiteHeader() {
             {siteContent.nav.pricing}
           </Link>
           <Link href="/#faq" onClick={() => setMenuOpen(false)}>{siteContent.nav.faq}</Link>
-          <a className="nav-secondary" href="https://www.360scholar.org/" target="_blank" rel="noopener">
-            {siteContent.nav.publishing}
-          </a>
           <Link
             className="button button-small button-dark nav-cta"
             href="/contact/"

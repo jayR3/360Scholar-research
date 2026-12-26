@@ -34,20 +34,10 @@ function buildAdviceOffers() {
   return [
     {
       "@type": "Offer",
-      name: siteContent.pricing.freeOffer,
-      description: `Free ${siteContent.promo.freeDurationMinutes}-minute one-to-one academic advice session available through ${siteContent.pricing.freeThrough}.`,
-      price: 0,
-      priceCurrency: "GBP",
-      validThrough: siteContent.promo.freeUntil,
-      url: `${BASE_URL}pricing/`
-    },
-    {
-      "@type": "Offer",
       name: "One-to-one advice session (hourly)",
-      description: `One-to-one academic advice sessions starting at ${siteContent.pricing.rate} ${siteContent.pricing.rateUnit} from ${siteContent.pricing.paidFrom}. ${siteContent.pricing.refund}`,
+      description: `One-to-one academic advice sessions starting at ${siteContent.pricing.rate} ${siteContent.pricing.rateUnit}. ${siteContent.pricing.refund}`,
       price: siteContent.promo.hourlyRateGBP,
       priceCurrency: "GBP",
-      validFrom: siteContent.promo.freeUntil,
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: siteContent.promo.hourlyRateGBP,
@@ -56,6 +46,13 @@ function buildAdviceOffers() {
         unitText: "hour"
       },
       url: `${BASE_URL}pricing/`
+    },
+    {
+      "@type": "Offer",
+      name: "Quote-first assessment & thesis coaching",
+      description: siteContent.pricing.quoteNote,
+      priceCurrency: "GBP",
+      url: `${BASE_URL}contact/`
     }
   ];
 }

@@ -548,7 +548,9 @@ a.footer-social-btn:hover { border-color: var(--teal); color: var(--white); back
 .service-detail-link { transition: color .2s ease, border-color .2s ease; }
 .service-detail-link:hover { color: var(--brand); border-top-color: var(--teal); }
 
-.footer-direct-contact { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.footer-parent-link { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: #677772; font-size: 12px; line-height: 1.6; }
+.footer-parent-link a { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.footer-parent-link a:hover { color: var(--teal); }
 
 .service-hero .hero-lede { max-width: 680px; }
 .service-hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 28px; }
